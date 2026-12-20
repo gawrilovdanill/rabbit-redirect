@@ -3,25 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Открыть Happ</title>
+    <title>Открыть Rabbithole</title>
     <script>
-        const sub = new URLSearchParams(location.search).get('url');
-        if (sub) {
-            const decoded = decodeURIComponent(sub);
-            const target = decoded.startsWith('happ://') ? decoded : 'happ://add/' + decoded;
-            setTimeout(() => { window.location.replace(target); }, 100);
+        const url = new URLSearchParams(location.search).get('url');
+        if (url) {
+            window.location.replace('rabbithole://add/' + decodeURIComponent(url));
         }
     </script>
 </head>
 <body style="text-align:center;padding:40px;font-family:sans-serif;background:#111;color:#fff;">
-    <p>Открываю Happ...</p>
+    <p>Открываю Rabbithole...</p>
     <p style="font-size:13px;color:#aaa;margin-top:20px;">Если приложение не открылось, скопируйте ссылку вручную:</p>
     <textarea id="raw" readonly style="width:90%;max-width:500px;height:70px;margin-top:10px;background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:8px;"></textarea>
     <script>
-        const sub = new URLSearchParams(location.search).get('url');
-        if (sub) {
-            const decoded = decodeURIComponent(sub);
-            document.getElementById('raw').value = decoded.startsWith('happ://') ? decoded : 'happ://add/' + decoded;
+        const url = new URLSearchParams(location.search).get('url');
+        if (url) {
+            document.getElementById('raw').value = 'rabbithole://add/' + decodeURIComponent(url);
         }
     </script>
 </body>
