@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN</title>
+    <script>
+        const url = new URLSearchParams(location.search).get('url');
+        if (url) {
+            window.location.replace('rabbithole://add/' + decodeURIComponent(url));
+        }
+    </script>
+</head>
+<body style="text-align:center;padding:40px;font-family:sans-serif;">
+    <p>Открываю Rabbithole...</p>
+</body>
+</html>
